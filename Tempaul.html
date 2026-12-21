@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempaul Solutions | Educational Consulting & Academic Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            gold: '#F59E0B',
+            goldHover: '#D97706',
+            softGray: '#F8FAFC',
+            slateText: '#1E293B',
+            mutedGray: '#64748B',
+            waGreen: '#22C55E',
+            waHover: '#16A34A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .card-shadow { box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+    .card-shadow:hover { box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-softGray text-slateText font-sans antialiased">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-20 right-5 z-[70] bg-navy text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-gold/40"></div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigate('landing')" class="flex items-center gap-2 font-extrabold text-lg sm:text-xl tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gold text-navy flex items-center justify-center font-black text-sm">TS</span>
+        <span>Tempaul <span class="text-gold">Solutions</span></span>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <button type="button" onclick="goSection('top')" class="hover:text-gold transition">Home</button>
+        <button type="button" onclick="goSection('servicesSection')" class="hover:text-gold transition">Services</button>
+        <button type="button" onclick="goSection('whyUsSection')" class="hover:text-gold transition">Why Us</button>
+        <button type="button" onclick="goSection('reviewsSection')" class="hover:text-gold transition">Reviews</button>
+        <button type="button" onclick="goSection('contactSection')" class="hover:text-gold transition">Contact</button>
+        <button type="button" onclick="openTrackModal()" class="text-gold hover:underline transition">Track Orders</button>
+        <button type="button" onclick="openRequestModal()" class="bg-gold hover:bg-goldHover text-navy font-semibold px-4 py-2 rounded-xl transition">Order Now</button>
+        <button type="button" onclick="navigate('admin')" class="text-gray-300 hover:text-white transition text-xs border border-gray-600 px-3 py-1.5 rounded-lg">Admin</button>
+      </nav>
+
+      <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg hover:bg-white/10" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy border-t border-white/10 px-4 pb-4 space-y-2 text-sm">
+      <button type="button" onclick="goSection('top'); toggleMobileMenu()" class="block w-full text-left py-2 hover:text-gold">Home</button>
+      <button type="button" onclick="goSection('servicesSection'); toggleMobileMenu()" class="block w-full text-left py-2 hover:text-gold">Services</button>
+      <button type="button" onclick="goSection('whyUsSection'); toggleMobileMenu()" class="block w-full text-left py-2 hover:text-gold">Why Us</button>
+      <button type="button" onclick="goSection('reviewsSection'); toggleMobileMenu()" class="block w-full text-left py-2 hover:text-gold">Reviews</button>
+      <button type="button" onclick="goSection('contactSection'); toggleMobileMenu()" class="block w-full text-left py-2 hover:text-gold">Contact</button>
+      <button type="button" onclick="openTrackModal(); toggleMobileMenu()" class="block w-full text-left py-2 text-gold">Track Orders</button>
+      <a data-wa-channel href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-left py-2 text-waGreen font-semibold">Join WhatsApp Channel</a>
+      <button type="button" onclick="openRequestModal(); toggleMobileMenu()" class="block w-full text-center bg-gold text-navy font-semibold py-2 rounded-xl mt-2">Order Now</button>
+      <button type="button" onclick="navigate('admin'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">Admin Dashboard</button>
+    </div>
+  </header>
+
+  <main id="app" class="min-h-screen"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-gray-300 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 font-extrabold text-xl text-white mb-3">
+          <span class="w-8 h-8 rounded-lg bg-gold text-navy flex items-center justify-center font-black text-sm">TS</span>
+          <span>Tempaul <span class="text-gold">Solutions</span></span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Dedicated educational consulting and academic services — admissions support, exam checkers, document verification, and student guidance.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button type="button" onclick="goSection('top')" class="hover:text-gold transition">Home</button></li>
+          <li><button type="button" onclick="goSection('servicesSection')" class="hover:text-gold transition">Academic Services</button></li>
+          <li><button type="button" onclick="goSection('whyUsSection')" class="hover:text-gold transition">Why Choose Us</button></li>
+          <li><button type="button" onclick="goSection('reviewsSection')" class="hover:text-gold transition">Client Reviews</button></li>
+          <li><button type="button" onclick="openTrackModal()" class="hover:text-gold transition">Track My Orders</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-3">Get in Touch</h4>
+        <p class="text-sm text-gray-400 mb-1">Phone / WhatsApp: <strong class="text-white">09029271151</strong></p>
+        <p class="text-sm text-gray-400 mb-4">Hours: Mon–Sat, 8:00 AM – 8:00 PM</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a data-wa-channel href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-waGreen hover:bg-waHover text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+            Join WhatsApp Channel
+          </a>
+          <a href="https://wa.me/2349029271151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-gold text-gold hover:bg-gold hover:text-navy text-sm font-semibold px-4 py-2 rounded-xl transition">
+            Chat on WhatsApp
+          </a>
+          <button type="button" onclick="navigate('admin')" class="inline-flex items-center gap-2 border border-gray-600 hover:border-white text-gray-200 text-sm font-semibold px-4 py-2 rounded-xl transition">
+            Admin Portal
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-gray-500">
+      &copy; <span id="year"></span> Tempaul Solutions. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2349029271151?text=Hello%20Tempaul%20Solutions%2C%20I%20need%20academic%20or%20admission%20assistance."
+     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-waGreen hover:bg-waHover text-white rounded-full shadow-xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.92 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- ORDER & PAYMENT MODAL -->
+  <div id="requestModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button type="button" onclick="closeRequestModal()" class="absolute top-4 right-4 text-mutedGray hover:text-navy text-2xl leading-none">&times;</button>
+
+      <div id="requestFormContainer">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1 pr-6">
+          <h3 class="text-xl sm:text-2xl font-bold text-navy">Order & Payment Details</h3>
+          <span id="modalServicePrice" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">Select Service</span>
+        </div>
+        <p id="modalServiceSubtitle" class="text-xs sm:text-sm text-mutedGray mb-4">Complete the required details below and transfer the service fee.</p>
+
+        <!-- Payment Box -->
+        <div class="bg-navy text-white rounded-xl p-4 mb-5 border border-gold/30">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">Payment Account Details</span>
+            <button type="button" onclick="copyPaymentDetails()" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-semibold">Copy Details</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div><span class="text-gray-400 block">Bank</span><strong id="payBank"></strong></div>
+            <div><span class="text-gray-400 block">Account Number</span><strong id="payAccount" class="text-gold tracking-wide"></strong></div>
+            <div><span class="text-gray-400 block">Account Name</span><strong id="payName"></strong></div>
+          </div>
+          <p class="text-[11px] text-gray-300 mt-2">Use your Full Name as transfer narration, then submit below to send proof on WhatsApp.</p>
+        </div>
+
+        <form onsubmit="submitRequest(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Full Name *</label>
+              <input id="reqName" required type="text" placeholder="e.g., Odutola Boluwatife" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">WhatsApp Phone Number *</label>
+              <input id="reqPhone" required type="tel" placeholder="e.g., 09029271151" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Service Category *</label>
+              <select id="reqCategory" required onchange="syncModalServicePicker()" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="JAMB Services">JAMB Services</option>
+                <option value="Identity & Verification">Identity & Verification</option>
+                <option value="Examination Services">Examination Services</option>
+                <option value="School Admission Documents">School Admission Documents</option>
+                <option value="Academic Consulting & Advisory">Academic Consulting & Advisory</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Specific Service *</label>
+              <select id="reqServiceSelect" onchange="onServiceDropdownChange()" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold"></select>
+            </div>
+          </div>
+
+          <div id="dynamicServiceFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-softGray p-3.5 rounded-xl border border-gray-200"></div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Payment Status / Reference Note *</label>
+            <input id="reqPaymentNote" required type="text" placeholder="e.g., Transferred via OPAY (ready to attach receipt)" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Additional Instructions</label>
+            <textarea id="reqDetails" rows="2" placeholder="Any extra note for delivery..." class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+            Submit Order & Generate WhatsApp Summary
+          </button>
+        </form>
+      </div>
+
+      <div id="requestSuccessContainer" class="hidden text-center py-4">
+        <div class="w-14 h-14 bg-green-100 text-waGreen rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div>
+        <h3 class="text-xl font-bold text-navy mb-1">Order Recorded!</h3>
+        <p class="text-xs text-mutedGray mb-3">Order ID: <strong id="createdOrderId" class="text-navy"></strong></p>
+        <p class="text-sm text-mutedGray mb-6">Tap below to send your order details and payment receipt directly on WhatsApp.</p>
+        <a id="reqWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-waGreen hover:bg-waHover text-white font-semibold py-3 rounded-xl transition mb-3">
+          Send Order & Receipt on WhatsApp
+        </a>
+        <button type="button" onclick="closeRequestModal()" class="text-sm text-mutedGray hover:text-navy font-medium">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACK ORDERS MODAL -->
+  <div id="trackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button type="button" onclick="closeTrackModal()" class="absolute top-4 right-4 text-mutedGray hover:text-navy text-2xl leading-none">&times;</button>
+      <h3 class="text-xl font-bold text-navy mb-1">Track My Orders</h3>
+      <p class="text-xs text-mutedGray mb-4">Enter your Order ID (e.g., TS-1042) or phone number.</p>
+      <div class="flex gap-2 mb-4">
+        <input id="trackQuery" type="text" placeholder="Order ID or phone number..." class="flex-1 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+        <button type="button" onclick="runOrderTrack()" class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-xl">Search</button>
+      </div>
+      <div id="trackResults" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- NEWS MODAL -->
+  <div id="newsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button type="button" onclick="closeNewsModal()" class="absolute top-4 right-4 text-mutedGray hover:text-navy text-2xl leading-none">&times;</button>
+      <div id="newsModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =====================================================
+    // BACKEND / CONFIG CONSTANTS
+    // =====================================================
+    const WA_NUMBER = '2349029271151';
+    const WA_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbAtRiVE50UmNpE7vh2k';
+    const ADMIN_PASSWORD = 'Tempaul0207';
+
+    const PAYMENT_INFO = {
+      bank: 'OPAY',
+      accountNumber: '9068019464',
+      accountName: 'BOLUWATIFE P. ODUTOLA'
+    };
+
+    document.getElementById('payBank').textContent = PAYMENT_INFO.bank;
+    document.getElementById('payAccount').textContent = PAYMENT_INFO.accountNumber;
+    document.getElementById('payName').textContent = PAYMENT_INFO.accountName;
+
+    document.querySelectorAll('[data-wa-channel]').forEach(el => {
+      el.href = WA_CHANNEL_URL;
+    });
+
+    const SERVICE_CATEGORIES = [
+      'JAMB Services',
+      'Identity & Verification',
+      'Examination Services',
+      'School Admission Documents',
+      'Academic Consulting & Advisory'
+    ];
+
+    function sampleImg(label, bg = '0F172A', fg = 'F59E0B') {
+      return `https://placehold.co/640x360/${bg}/${fg}?text=${encodeURIComponent(label)}`;
+    }
+
+    const DEFAULT_DATA = {
+      stats: { clients: '10,000+', satisfaction: '98%', servicesCount: '26+', experience: '5+' },
+      updates: [
+        {
+          id: 'u1',
+          title: '2026/2027 JAMB UTME Registration & CAPS Checklist',
+          category: 'JAMB',
+          date: '2026-12-12',
+          summary: 'Verify NIN linkage, O-Level subject alignment, and profile code generation before CBT registration.',
+          content: 'Ensure your NIN is linked to an active line and confirm your O-Level grades are uploaded on JAMB CAPS. Tempaul Solutions assists with reprinting, result checks, and admission status tracking.'
+        },
+        {
+          id: 'u2',
+          title: 'Post-UTME Screening & Admission Letter Readiness',
+          category: 'Post-UTME',
+          date: '2026-12-06',
+          summary: 'Accept admission on CAPS or SMS early so your admission letter and screening pass are ready.',
+          content: 'Candidates awaiting screening passes or admission letters should verify their details early to avoid portal bottlenecks.'
+        },
+        {
+          id: 'u3',
+          title: 'NYSC & Verification Document Prep Guide',
+          category: 'Campus News',
+          date: '2026-12-01',
+          summary: 'Keep your O-Level verification tokens, CAPS printouts, and identity slips organized early.',
+          content: 'Confirm spelling consistency across JAMB, WAEC/NECO, and NIN slips before mobilization or clearance deadlines.'
+        }
+      ],
+      services: [
+        { id: 'jamb-orig', category: 'JAMB Services', title: 'JAMB Original Result', price: '₦4,000', desc: 'Get your original JAMB result PDF.', image: sampleImg('JAMB Original Result'), active: true },
+        { id: 'jamb-letter', category: 'JAMB Services', title: 'JAMB Admission Letter', price: '₦4,000', desc: 'Print your JAMB admission letter after accepting on CAPS or SMS.', image: sampleImg('Admission Letter'), active: true },
+        { id: 'jamb-reg', category: 'JAMB Services', title: 'JAMB Registration Number Retrieval', price: '₦2,500', desc: 'Available for JAMB years 2017–2026.', image: sampleImg('Reg No Retrieval'), active: true },
+        { id: 'jamb-chances', category: 'JAMB Services', title: 'Check Admissions Chances', price: '₦2,500', desc: 'Assessment based on JAMB score, O-Level results, and course.', image: sampleImg('Admission Chances'), active: true },
+        { id: 'jamb-caps', category: 'JAMB Services', title: 'JAMB O-Level Result Screenshot', price: '₦2,500', desc: 'Clear CAPS O-Level screenshot for verification.', image: sampleImg('CAPS Screenshot'), active: true },
+        { id: 'jamb-gmail', category: 'JAMB Services', title: 'G-Mail Retrieval for JAMB Portal Log In Details', price: '₦2,500', desc: 'Recover Gmail linked to your JAMB profile.', image: sampleImg('Portal Gmail Recovery'), active: true },
+        { id: 'jamb-status', category: 'JAMB Services', title: 'Check JAMB Admission Status', price: '₦2,500', desc: 'Track your current admission status.', image: sampleImg('Admission Status'), active: true },
+        { id: 'jamb-reprint', category: 'JAMB Services', title: 'Reprinting Services', price: '₦2,000', desc: 'Reprint result notification, exam/registration slip, or change slip.', image: sampleImg('JAMB Reprint'), active: true },
+        { id: 'jamb-change', category: 'JAMB Services', title: 'JAMB Change of Institution/Course', price: '₦5,000', desc: 'Change of course or institution processing support.', image: sampleImg('Change of Course'), active: true },
+        { id: 'jamb-profile', category: 'JAMB Services', title: 'JAMB Profile Code Retrieval', price: '₦2,500', desc: 'Recover profile code for UTME/DE (2021–2026).', image: sampleImg('Profile Code'), active: true },
+
+        { id: 'id-bvn', category: 'Identity & Verification', title: 'BVN Slip Retrieval', price: '₦4,000', desc: 'Get your BVN slip for verification and banking needs.', image: sampleImg('BVN Slip Sample', '1E293B', 'FFFFFF'), active: true },
+        { id: 'id-nin-reg', category: 'Identity & Verification', title: 'NIN Regular Slip', price: '₦3,000', desc: 'Standard regular NIN slip retrieval.', image: sampleImg('NIN Regular Slip', '1E293B', 'FFFFFF'), active: true },
+        { id: 'id-nin-std', category: 'Identity & Verification', title: 'NIN Standard Slip', price: '₦3,500', desc: 'Secure NIN standard slip for official use.', image: sampleImg('NIN Standard Slip', '1E293B', 'F59E0B'), active: true },
+        { id: 'id-nin-pre', category: 'Identity & Verification', title: 'NIN Premium Slip', price: '₦4,000', desc: 'Premium NIN slip with confidential handling.', image: sampleImg('NIN Premium Slip', '0F172A', '22C55E'), active: true },
+        { id: 'id-birth', category: 'Identity & Verification', title: 'Birth Certificate', price: '₦10,000', desc: 'Official birth certificate documentation support.', image: sampleImg('Birth Certificate', '1E293B', 'FFFFFF'), active: true },
+        { id: 'id-soo', category: 'Identity & Verification', title: 'State of Origin Certificate', price: '₦15,000', desc: 'Available across states for official documentation.', image: sampleImg('State of Origin', '0F172A', 'F59E0B'), active: true },
+
+        { id: 'ex-neco', category: 'Examination Services', title: 'NECO Result Checker', price: '₦5,500', desc: 'Check NECO results quickly.', image: sampleImg('NECO Checker', '0F172A', '22C55E'), active: true },
+        { id: 'ex-neco-tok', category: 'Examination Services', title: 'NECO e-Verification Token', price: '₦8,000', desc: 'Obtain NECO e-verification token.', image: sampleImg('NECO e-Verify Token', '0F172A', 'F59E0B'), active: true },
+        { id: 'ex-nbais', category: 'Examination Services', title: 'NBAIS Result Checker', price: '₦4,000', desc: 'Checker card for NBAIS examinations.', image: sampleImg('NBAIS Checker', '1E293B', 'FFFFFF'), active: true },
+        { id: 'ex-nabteb', category: 'Examination Services', title: 'NABTEB Result Checker', price: '₦3,500', desc: 'Fast NABTEB result checking.', image: sampleImg('NABTEB Checker', '1E293B', 'F59E0B'), active: true },
+        { id: 'ex-neco-pdf', category: 'Examination Services', title: 'NECO e-Verification PDF', price: '₦17,000', desc: 'Downloadable NECO verification PDF.', image: sampleImg('NECO Verify PDF', '0F172A', 'FFFFFF'), active: true },
+        { id: 'ex-waec', category: 'Examination Services', title: 'WAEC Result Checker', price: '₦8,500', desc: 'Check WAEC results online.', image: sampleImg('WAEC Checker', '0F172A', 'F59E0B'), active: true },
+        { id: 'ex-waec-nysc', category: 'Examination Services', title: 'WAEC Verification Pin (NYSC)', price: '₦10,000', desc: 'Verification pin for NYSC, embassies, and institutions.', image: sampleImg('WAEC NYSC Pin', '0F172A', '22C55E'), active: true },
+
+        { id: 'doc-oou-putme', category: 'School Admission Documents', title: 'OOU PUTME Examination Screening Pass', price: '₦2,000', desc: 'Screening date, time, venue, and seat details.', image: sampleImg('OOU PUTME Pass', '0F172A', 'F59E0B'), active: true },
+        { id: 'doc-clearance', category: 'School Admission Documents', title: 'Admission & Clearance Checklist Advisory', price: '₦4,000', desc: 'Portal guidance, document checklist, and student support.', image: sampleImg('Clearance Checklist', '1E293B', 'FFFFFF'), active: true },
+
+        { id: 'ac-consult', category: 'Academic Consulting & Advisory', title: 'Admission & Course Selection Consulting', price: '₦5,000', desc: 'Personalized guidance on cut-off marks, subject combinations, and pathways.', image: sampleImg('Admission Consulting', '0F172A', 'F59E0B'), active: true },
+        { id: 'ac-research', category: 'Academic Consulting & Advisory', title: 'Research Formatting & Academic Guidance', price: 'From ₦5,000', desc: 'Structuring, proofreading, referencing, and study planning.', image: sampleImg('Academic Guidance', '1E293B', '22C55E'), active: true }
+      ],
+      reviews: [
+        { id: 'rv1', name: 'Elizabeth Afolabi', rating: 5, text: 'I was worried about retrieving my old exam records, yet the team handled my verification calmly and sent my copy earlier than expected.' },
+        { id: 'rv2', name: 'Emmanuel Johnson', rating: 5, text: 'Checking my CAPS upload and confirming my admission status took minutes with their help. Clear updates from start to finish.' },
+        { id: 'rv3', name: 'John Owolabi', rating: 5, text: 'No hidden charges or guesswork. I submitted my order, tracked it with my ID, and received my slip on WhatsApp the same day.' },
+        { id: 'rv4', name: 'Aliyah Afolayan', rating: 5, text: 'Their course and subject advisory saved me from a costly mistake on my change of institution request. Very patient support.' },
+        { id: 'rv5', name: 'Faridat Olayemi', rating: 5, text: 'Reliable academic desk for students. Every document I requested for clearance came back clean and properly formatted.' }
+      ],
+      requests: [],
+      messages: []
+    };
+
+    function getDB() {
+      const saved = localStorage.getItem('tempaul_db_v5');
+      if (!saved) {
+        localStorage.setItem('tempaul_db_v5', JSON.stringify(DEFAULT_DATA));
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveDB(db) {
+      localStorage.setItem('tempaul_db_v5', JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyPaymentDetails() {
+      const text = `Bank: ${PAYMENT_INFO.bank} | Account No: ${PAYMENT_INFO.accountNumber} | Name: ${PAYMENT_INFO.accountName}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast('Account details copied!');
+    }
+
+    let currentView = 'landing';
+    let activeCategory = 'All';
+    let serviceSearch = '';
+    let adminTab = 'requests';
+    let isAdminLoggedIn = sessionStorage.getItem('tempaul_admin_v5') === 'true';
+
+    function navigate(view) {
+      currentView = view;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function goSection(id) {
+      if (currentView !== 'landing') {
+        currentView = 'landing';
+        render();
+      }
+      setTimeout(() => {
+        if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+        else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 40);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function copyServiceLink(id) {
+      const url = `${window.location.origin}${window.location.pathname}#service-${id}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      showToast('Service link copied!');
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = currentView === 'admin'
+        ? (isAdminLoggedIn ? renderAdminDashboard() : renderAdminLogin())
+        : renderLanding();
+
+      app.querySelectorAll('[data-order-service-id]').forEach(btn => {
+        btn.addEventListener('click', () => openRequestModal(btn.dataset.orderServiceId));
+      });
+      app.querySelectorAll('[data-copy-service-id]').forEach(btn => {
+        btn.addEventListener('click', () => copyServiceLink(btn.dataset.copyServiceId));
+      });
+    }
+
+    function renderLanding() {
+      const db = getDB();
+      const activeServices = db.services.filter(s => s.active);
+      const filteredServices = activeServices.filter(s => {
+        const matchCat = activeCategory === 'All' || s.category === activeCategory;
+        const q = serviceSearch.trim().toLowerCase();
+        const matchQ = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grouped = SERVICE_CATEGORIES
+        .map(cat => ({ cat, items: filteredServices.filter(s => s.category === cat) }))
+        .filter(g => g.items.length > 0);
+
+      return `
+        <!-- HERO -->
+        <section id="top" class="bg-navy text-white py-16 sm:py-24 px-4 sm:px-6">
+          <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block bg-gold/15 text-gold border border-gold/30 text-xs font-semibold px-3.5 py-1 rounded-full mb-5">
+              Educational Consulting & Academic Services
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5">
+              Empowering Your Future Through <span class="text-gold">Education and Academic Guidance</span>
+            </h1>
+            <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+              From admission processing, and educational documents to certificates and academic assistance - instant, reliable and secured by professionals.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+              <button type="button" onclick="goSection('servicesSection')" class="w-full sm:w-auto bg-gold hover:bg-goldHover text-navy font-bold px-7 py-3.5 rounded-xl transition">Explore Services</button>
+              <a href="${WA_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-waGreen hover:bg-waHover text-white font-bold px-7 py-3.5 rounded-xl transition">Join WhatsApp Channel</a>
+              <button type="button" onclick="openTrackModal()" class="w-full sm:w-auto border border-white/25 hover:border-gold text-white font-semibold px-6 py-3.5 rounded-xl transition">Track My Orders</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-300">
+              <span>✓ Secure & Verified</span>
+              <span>✓ Fast Delivery</span>
+              <span>✓ 24/7 Support</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+          <div class="bg-white rounded-2xl card-shadow grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-100 text-center py-6">
+            <div class="px-4"><div class="text-2xl sm:text-3xl font-extrabold text-navy">${db.stats.clients}</div><div class="text-xs text-mutedGray mt-1">Clients Served</div></div>
+            <div class="px-4"><div class="text-2xl sm:text-3xl font-extrabold text-gold">${db.stats.satisfaction}</div><div class="text-xs text-mutedGray mt-1">Satisfaction Rate</div></div>
+            <div class="px-4 pt-4 md:pt-0"><div class="text-2xl sm:text-3xl font-extrabold text-navy">${db.stats.servicesCount}</div><div class="text-xs text-mutedGray mt-1">Active Services</div></div>
+            <div class="px-4 pt-4 md:pt-0"><div class="text-2xl sm:text-3xl font-extrabold text-navy">${db.stats.experience}</div><div class="text-xs text-mutedGray mt-1">Years Experience</div></div>
+          </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section id="whyUsSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">Innovating Education, Inspiring Excellence</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">We merge technological skills with educational professionalism to deliver academic services fast, reliable and excellently for Emerging scholars and learners.</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${[
+              ['Rapid Processing', 'Most requests are handled swiftly with clear status tracking.'],
+              ['Confidential Handling', 'Your personal details and exam records are treated with care.'],
+              ['Academic Experts', 'Guidance tailored for JAMB, Post-UTME, clearance, and coursework.'],
+              ['Always-On Support', 'Reach us via WhatsApp or phone for quick assistance.'],
+              ['Transparent Pricing', 'Clear upfront pricing with no surprise charges.'],
+              ['Verified Track Record', 'Trusted by students, applicants, and families.']
+            ].map(([title, desc]) => `
+              <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="font-bold text-navy mb-2">${title}</h3>
+                <p class="text-sm text-mutedGray">${desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- SERVICES CATALOGUE -->
+        <section id="servicesSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">Academic Desk</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Everything You Need, All in One Place</h2>
+            </div>
+            <input id="serviceSearchInput" value="${serviceSearch}" oninput="serviceSearch=this.value; render()" type="text" placeholder="Search admission letters, NIN slips, WAEC pins, clearance..." class="w-full md:w-80 bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-10">
+            ${['All', ...SERVICE_CATEGORIES].map(cat => `
+              <button type="button" onclick="activeCategory='${cat}'; render()" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition ${activeCategory === cat ? 'bg-navy text-white' : 'bg-white text-slateText border border-gray-200 hover:border-gold'}">${cat}</button>
+            `).join('')}
+          </div>
+
+          ${grouped.map(group => `
+            <div class="mb-12">
+              <h3 class="text-xl font-extrabold text-navy border-l-4 border-gold pl-3 mb-5">${group.cat}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${group.items.map(item => `
+                  <div id="service-${item.id}" class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col justify-between transition">
+                    <div>
+                      <img src="${item.image || sampleImg(item.title)}" alt="${item.title} sample" class="w-full h-40 object-cover bg-navy" />
+                      <div class="p-5 pb-0">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                          <h4 class="font-bold text-navy text-base leading-snug">${item.title}</h4>
+                          <span class="shrink-0 bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">${item.price}</span>
+                        </div>
+                        <p class="text-sm text-mutedGray mb-4">${item.desc}</p>
+                      </div>
+                    </div>
+                    <div class="px-5 pb-5 flex items-center justify-between gap-2 pt-3 border-t border-gray-100">
+                      <button type="button" data-copy-service-id="${item.id}" class="text-xs font-semibold text-mutedGray hover:text-navy">Copy link</button>
+                      <button type="button" data-order-service-id="${item.id}" class="bg-navy hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer">Order Now</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('') || `<div class="bg-white rounded-xl p-8 text-center text-mutedGray text-sm card-shadow">No matching services found.</div>`}
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="bg-navy text-white py-14 px-4 sm:px-6 my-10">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">Simple Workflow</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">From Request to Delivery in Three Moves</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${[
+                ['01', 'Choose a Service', 'Pick from JAMB, verification, exam checkers, or academic consulting.'],
+                ['02', 'Fill Details & Pay', 'Enter required fields, transfer the fee, and get your Order ID.'],
+                ['03', 'Receive Your Result', 'Send proof on WhatsApp and receive delivery swiftly.']
+              ].map(([num, title, desc]) => `
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                  <div class="text-gold font-extrabold text-2xl mb-2">${num}</div>
+                  <h3 class="font-bold text-lg mb-1">${title}</h3>
+                  <p class="text-sm text-gray-300">${desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- UPDATES -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <h2 class="text-2xl font-extrabold text-navy mb-6">Admission Alerts, Portal Notes, and Exam Timelines</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${db.updates.map(u => `
+              <article class="bg-white rounded-xl p-5 card-shadow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="bg-amber-100 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">${u.category}</span>
+                    <span class="text-mutedGray">${u.date}</span>
+                  </div>
+                  <h3 class="font-bold text-navy mb-2">${u.title}</h3>
+                  <p class="text-sm text-mutedGray mb-4">${u.summary}</p>
+                </div>
+                <button type="button" onclick="openNewsModal('${u.id}')" class="text-sm font-semibold text-navy hover:text-gold text-left">Read More &rarr;</button>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section id="reviewsSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <h2 class="text-2xl font-extrabold text-navy mb-6">Notes From Students We Have Supported</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            ${db.reviews.map(r => `
+              <div class="bg-white rounded-xl p-5 card-shadow">
+                <div class="text-gold text-sm mb-2">${'★'.repeat(r.rating || 5)}</div>
+                <p class="text-sm text-slateText mb-3">"${r.text}"</p>
+                <div class="text-xs font-bold text-navy">${r.name} <span class="text-mutedGray font-normal">• Verified Client</span></div>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="addReview(event)" class="bg-white rounded-2xl p-6 card-shadow grid grid-cols-1 md:grid-cols-4 gap-3">
+            <h3 class="md:col-span-4 font-bold text-navy text-lg">Leave a Note After Your Order</h3>
+            <input id="revName" required placeholder="Your Name" class="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <select id="revRating" class="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option>
+            </select>
+            <input id="revText" required placeholder="Share your experience..." class="md:col-span-2 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <button class="md:col-span-4 bg-gold hover:bg-goldHover text-navy font-bold py-2.5 rounded-xl text-sm transition">Submit Review</button>
+          </form>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contactSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 card-shadow space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">Direct Desk</span>
+              <h2 class="text-2xl font-extrabold text-navy">Talk With an Advisor Before You Submit</h2>
+              <p class="text-sm text-mutedGray">Get instant admission alerts, exam schedules, and service updates on our official WhatsApp Channel.</p>
+              <div class="text-sm space-y-1.5 pt-2">
+                <p><strong>Phone / WhatsApp:</strong> 09029271151</p>
+                <p><strong>Hours:</strong> Monday – Saturday: 8:00 AM – 8:00 PM</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="${WA_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="inline-block bg-waGreen hover:bg-waHover text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+                  Join WhatsApp Channel
+                </a>
+                <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer" class="inline-block border border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+                  Direct Chat
+                </a>
+              </div>
+            </div>
+            <form onsubmit="submitContactMessage(event)" class="bg-white rounded-2xl p-6 card-shadow space-y-3">
+              <h3 class="font-bold text-navy text-lg">Send Us a Message</h3>
+              <input id="msgName" required placeholder="Full Name" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+              <input id="msgPhone" required placeholder="Phone / WhatsApp" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+              <textarea id="msgBody" required rows="3" placeholder="Your message..." class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+              <button class="w-full bg-navy hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">Send Message</button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    // =====================================================
+    // DYNAMIC ORDER FORM FIELDS BY SERVICE CATEGORY
+    // =====================================================
+    function getDynamicFieldSpecs(category) {
+      if (category === 'JAMB Services') {
+        return [
+          { name: 'regNumber', label: 'JAMB Reg / Profile Code *', placeholder: 'e.g., 202612345678AB', required: true },
+          { name: 'examYear', label: 'Exam / Retrieval Year *', placeholder: 'e.g., 2026', required: true },
+          { name: 'email', label: 'Email on JAMB Profile', placeholder: 'e.g., student@gmail.com', required: false },
+          { name: 'targetSchool', label: 'Institution / Course (if applicable)', placeholder: 'e.g., OOU - Accounting', required: false }
+        ];
+      }
+      if (category === 'Identity & Verification') {
+        return [
+          { name: 'idNumber', label: 'NIN / BVN Number *', placeholder: 'Enter 11-digit number', required: true },
+          { name: 'dob', label: 'Date of Birth *', placeholder: 'DD/MM/YYYY', required: true },
+          { name: 'stateOfOrigin', label: 'State / LGA (for certificates)', placeholder: 'e.g., Ogun / Ijebu-Ode', required: false },
+          { name: 'email', label: 'Delivery Email', placeholder: 'e.g., name@email.com', required: false }
+        ];
+      }
+      if (category === 'Examination Services') {
+        return [
+          { name: 'candNumber', label: 'Candidate / Exam Number *', placeholder: 'e.g., 4250123456', required: true },
+          { name: 'examYear', label: 'Examination Year & Diet *', placeholder: 'e.g., 2025 June/July', required: true },
+          { name: 'examType', label: 'Exam Type (WAEC/NECO/NABTEB/NBAIS)', placeholder: 'e.g., WAEC', required: false },
+          { name: 'purpose', label: 'Purpose (e.g., NYSC / Admission)', placeholder: 'e.g., NYSC Verification', required: false }
+        ];
+      }
+      if (category === 'School Admission Documents') {
+        return [
+          { name: 'institution', label: 'Institution Name *', placeholder: 'e.g., OOU', required: true },
+          { name: 'regNumber', label: 'JAMB / Application No. *', placeholder: 'Enter application number', required: true },
+          { name: 'course', label: 'Proposed Course', placeholder: 'e.g., Accounting Education', required: false },
+          { name: 'dob', label: 'Date of Birth', placeholder: 'DD/MM/YYYY', required: false }
+        ];
+      }
+      return [
+        { name: 'level', label: 'Academic Level / Exam *', placeholder: 'e.g., UTME / 300L Undergraduate', required: true },
+        { name: 'institution', label: 'Target School / Department', placeholder: 'e.g., TASFUED', required: false },
+        { name: 'subjectCombo', label: 'Subject Combination / Topic', placeholder: 'e.g., Eng, Maths, Econ, Acc', required: false },
+        { name: 'deadline', label: 'Needed By', placeholder: 'e.g., Within 48 hours', required: false }
+      ];
+    }
+
+    function renderDynamicFields(category) {
+      const container = document.getElementById('dynamicServiceFields');
+      const specs = getDynamicFieldSpecs(category);
+      container.innerHTML = specs.map(f => `
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">${f.label}</label>
+          <input data-dyn-field="${f.name}" data-dyn-label="${f.label.replace('*', '').trim()}" ${f.required ? 'required' : ''} type="text" placeholder="${f.placeholder}" class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+        </div>
+      `).join('');
+    }
+
+    function openRequestModal(serviceId = null) {
+      const db = getDB();
+      const active = db.services.filter(s => s.active);
+      const chosen = active.find(s => s.id === serviceId) || active[0];
+
+      document.getElementById('requestFormContainer').classList.remove('hidden');
+      document.getElementById('requestSuccessContainer').classList.add('hidden');
+
+      const catSelect = document.getElementById('reqCategory');
+      catSelect.value = chosen ? chosen.category : SERVICE_CATEGORIES[0];
+      syncModalServicePicker(chosen ? chosen.id : null);
+
+      document.getElementById('requestModal').classList.remove('hidden');
+    }
+
+    function syncModalServicePicker(preferredId = null) {
+      const db = getDB();
+      const cat = document.getElementById('reqCategory').value;
+      const matches = db.services.filter(s => s.active && s.category === cat);
+      const sel = document.getElementById('reqServiceSelect');
+      sel.innerHTML = matches.map(m => `<option value="${m.id}">${m.title} (${m.price})</option>`).join('');
+      if (preferredId && matches.some(m => m.id === preferredId)) {
+        sel.value = preferredId;
+      }
+      renderDynamicFields(cat);
+      onServiceDropdownChange();
+    }
+
+    function onServiceDropdownChange() {
+      const db = getDB();
+      const id = document.getElementById('reqServiceSelect').value;
+      const srv = db.services.find(s => s.id === id);
+      document.getElementById('modalServicePrice').textContent = srv ? srv.price : 'Custom';
+      document.getElementById('modalServiceSubtitle').textContent = srv ? `${srv.title} — ${srv.desc}` : '';
+    }
+
+    function closeRequestModal() {
+      document.getElementById('requestModal').classList.add('hidden');
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const db = getDB();
+      const srvId = document.getElementById('reqServiceSelect').value;
+      const srv = db.services.find(s => s.id === srvId);
+      const orderId = 'TS-' + Math.floor(1000 + Math.random() * 9000);
+
+      const dynFields = {};
+      document.querySelectorAll('#dynamicServiceFields [data-dyn-field]').forEach(inp => {
+        if (inp.value.trim()) dynFields[inp.dataset.dynLabel] = inp.value.trim();
+      });
+
+      const req = {
+        id: orderId,
+        name: document.getElementById('reqName').value.trim(),
+        phone: document.getElementById('reqPhone').value.trim(),
+        category: document.getElementById('reqCategory').value,
+        serviceTitle: srv ? `${srv.title} (${srv.price})` : 'Academic Service',
+        paymentNote: document.getElementById('reqPaymentNote').value.trim(),
+        details: document.getElementById('reqDetails').value.trim(),
+        dynFields,
+        status: 'Pending',
+        date: new Date().toLocaleDateString()
+      };
+      db.requests.unshift(req);
+      saveDB(db);
+
+      const dynText = Object.entries(dynFields).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const waText = encodeURIComponent(
+        `Hello Tempaul Solutions!\nOrder ID: ${req.id}\nName: ${req.name}\nPhone: ${req.phone}\nService: ${req.serviceTitle}\n${dynText ? dynText + '\n' : ''}Payment: ${req.paymentNote}\nNotes: ${req.details || 'None'}`
+      );
+
+      document.getElementById('createdOrderId').textContent = orderId;
+      document.getElementById('reqWhatsAppLink').href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+      document.getElementById('requestFormContainer').classList.add('hidden');
+      document.getElementById('requestSuccessContainer').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // TRACK ORDERS
+    function openTrackModal() {
+      document.getElementById('trackModal').classList.remove('hidden');
+      runOrderTrack();
+    }
+
+    function closeTrackModal() {
+      document.getElementById('trackModal').classList.add('hidden');
+    }
+
+    function runOrderTrack() {
+      const q = (document.getElementById('trackQuery')?.value || '').trim().toLowerCase();
+      const db = getDB();
+      const matches = q
+        ? db.requests.filter(r => r.id.toLowerCase().includes(q) || r.phone.toLowerCase().includes(q))
+        : db.requests.slice(0, 5);
+      const container = document.getElementById('trackResults');
+      if (!matches.length) {
+        container.innerHTML = `<p class="text-mutedGray text-center py-4">No orders found.</p>`;
+        return;
+      }
+      container.innerHTML = matches.map(r => `
+        <div class="border border-gray-200 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-navy">${r.id}</strong>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${r.status}</span>
+          </div>
+          <div class="text-xs text-mutedGray">${r.serviceTitle || r.category}</div>
+          <div class="text-xs text-mutedGray mt-1">${r.name} (${r.phone}) • ${r.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function addReview(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.reviews.unshift({
+        id: 'rv_' + Date.now(),
+        name: document.getElementById('revName').value.trim(),
+        rating: Number(document.getElementById('revRating').value),
+        text: document.getElementById('revText').value.trim()
+      });
+      saveDB(db);
+      showToast('Review added!');
+      e.target.reset();
+      render();
+    }
+
+    function submitContactMessage(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.messages.unshift({
+        id: 'm_' + Date.now(),
+        name: document.getElementById('msgName').value.trim(),
+        phone: document.getElementById('msgPhone').value.trim(),
+        body: document.getElementById('msgBody').value.trim(),
+        date: new Date().toLocaleDateString()
+      });
+      saveDB(db);
+      showToast('Message saved!');
+      e.target.reset();
+    }
+
+    function openNewsModal(id) {
+      const u = getDB().updates.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('newsModalContent').innerHTML = `
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">${u.category}</span>
+        <span class="text-xs text-mutedGray ml-2">${u.date}</span>
+        <h3 class="text-2xl font-bold text-navy mt-3 mb-4">${u.title}</h3>
+        <p class="text-sm text-slateText leading-relaxed mb-6">${u.content}</p>
+        <button type="button" onclick="closeNewsModal(); openRequestModal('jamb-status')" class="bg-gold text-navy font-semibold text-sm px-5 py-2.5 rounded-xl">Order Related Service</button>
+      `;
+      document.getElementById('newsModal').classList.remove('hidden');
+    }
+
+    function closeNewsModal() {
+      document.getElementById('newsModal').classList.add('hidden');
+    }
+
+    // ADMIN
+    function renderAdminLogin() {
+      return `
+        <div class="max-w-md mx-auto px-4 py-20">
+          <div class="bg-white rounded-2xl p-8 card-shadow">
+            <h2 class="text-2xl font-extrabold text-navy mb-2">Admin Login</h2>
+            <p class="text-xs text-mutedGray mb-5">Enter your admin credentials to manage orders, services, and updates.</p>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+              <input id="adminPass" type="password" required placeholder="Password" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" />
+              <button class="w-full bg-navy text-white font-semibold py-3 rounded-xl">Sign In</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('tempaul_admin_v5', 'true');
+        render();
+      } else {
+        showToast('Wrong password');
+      }
+    }
+
+    function renderAdminDashboard() {
+      const db = getDB();
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">Admin Dashboard</h1>
+            <div class="flex gap-2">
+              <button type="button" onclick="navigate('landing')" class="text-xs font-semibold border border-gray-300 px-4 py-2 rounded-xl">View Site</button>
+              <button type="button" onclick="isAdminLoggedIn=false; sessionStorage.removeItem('tempaul_admin_v5'); render();" class="text-xs font-semibold border border-red-200 text-red-600 px-4 py-2 rounded-xl">Logout</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${[
+              ['requests', `Orders (${db.requests.length})`],
+              ['services', `Services (${db.services.length})`],
+              ['updates', `Updates (${db.updates.length})`],
+              ['messages', `Messages (${db.messages.length})`]
+            ].map(([id, label]) => `
+              <button type="button" onclick="adminTab='${id}'; render()" class="text-xs font-semibold px-4 py-2 rounded-xl ${adminTab === id ? 'bg-navy text-white' : 'bg-white text-navy'}">${label}</button>
+            `).join('')}
+          </div>
+
+          ${adminTab === 'requests' ? `
+            <div class="space-y-3">
+              ${db.requests.map(r => `
+                <div class="bg-white rounded-xl p-4 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <strong class="text-navy">${r.id}</strong> • <span class="text-sm font-semibold">${r.name}</span> (${r.phone})
+                    <div class="text-xs text-mutedGray">${r.serviceTitle || r.category} • Payment: ${r.paymentNote || 'N/A'}</div>
+                    <div class="text-xs text-slateText mt-1">${Object.entries(r.dynFields || {}).map(([k,v]) => `${k}: <strong>${v}</strong>`).join(' | ')}</div>
+                  </div>
+                  <select onchange="updateOrderStatus('${r.id}', this.value)" class="text-xs border border-gray-200 rounded-lg px-3 py-2 font-semibold">
+                    <option ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option ${r.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                    <option ${r.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                  </select>
+                </div>
+              `).join('') || `<div class="bg-white p-6 rounded-xl text-sm text-mutedGray">No orders yet.</div>`}
+            </div>
+          ` : ''}
+
+          ${adminTab === 'services' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <form onsubmit="adminAddService(event)" class="bg-white rounded-xl p-5 card-shadow space-y-3 h-fit">
+                <h3 class="font-bold text-navy">Add Service</h3>
+                <select id="admCat" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm">
+                  ${SERVICE_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+                </select>
+                <input id="admTitle" required placeholder="Service Title" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+                <input id="admPrice" required placeholder="Price (e.g., ₦2,500)" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+                <input id="admImg" type="url" placeholder="Sample Image URL (optional)" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+                <textarea id="admDesc" required rows="2" placeholder="Description" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"></textarea>
+                <button class="w-full bg-gold text-navy font-bold py-2 rounded-xl text-sm">Add</button>
+              </form>
+              <div class="lg:col-span-2 space-y-2">
+                ${db.services.map(s => `
+                  <div class="bg-white rounded-xl p-3.5 card-shadow flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <img src="${s.image || sampleImg(s.title)}" alt="" class="w-14 h-10 object-cover rounded-lg bg-navy shrink-0" />
+                      <div><strong class="text-sm text-navy">${s.title}</strong> <span class="text-xs text-gold font-bold">${s.price}</span><div class="text-xs text-mutedGray">${s.category}</div></div>
+                    </div>
+                    <button type="button" onclick="adminDeleteService('${s.id}')" class="text-xs text-red-600">Delete</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${adminTab === 'updates' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <form onsubmit="adminAddUpdate(event)" class="bg-white rounded-xl p-5 card-shadow space-y-3 h-fit">
+                <h3 class="font-bold text-navy">Post Update</h3>
+                <input id="admUpTitle" required placeholder="Title" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+                <select id="admUpCat" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm">
+                  <option>JAMB</option><option>Post-UTME</option><option>Campus News</option>
+                </select>
+                <input id="admUpSum" required placeholder="Summary" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+                <textarea id="admUpBody" required rows="3" placeholder="Full text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"></textarea>
+                <button class="w-full bg-gold text-navy font-bold py-2 rounded-xl text-sm">Publish</button>
+              </form>
+              <div class="lg:col-span-2 space-y-2">
+                ${db.updates.map(u => `
+                  <div class="bg-white rounded-xl p-4 card-shadow flex justify-between items-start gap-3">
+                    <div><strong class="text-navy">${u.title}</strong><p class="text-xs text-mutedGray mt-1">${u.summary}</p></div>
+                    <button type="button" onclick="adminDeleteUpdate('${u.id}')" class="text-xs text-red-600">Delete</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${adminTab === 'messages' ? `
+            <div class="space-y-3">
+              ${db.messages.map(m => `
+                <div class="bg-white rounded-xl p-4 card-shadow">
+                  <div class="text-sm font-bold text-navy">${m.name} • ${m.phone} <span class="text-xs font-normal text-mutedGray">(${m.date})</span></div>
+                  <p class="text-sm text-slateText mt-1">${m.body}</p>
+                </div>
+              `).join('') || `<div class="bg-white p-6 rounded-xl text-sm text-mutedGray">No messages yet.</div>`}
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function updateOrderStatus(id, status) {
+      const db = getDB();
+      const r = db.requests.find(x => x.id === id);
+      if (r) r.status = status;
+      saveDB(db);
+      showToast('Order status updated');
+    }
+
+    function adminAddService(e) {
+      e.preventDefault();
+      const db = getDB();
+      const title = document.getElementById('admTitle').value.trim();
+      const img = document.getElementById('admImg').value.trim();
+      db.services.unshift({
+        id: 'srv-' + Date.now(),
+        category: document.getElementById('admCat').value,
+        title,
+        price: document.getElementById('admPrice').value.trim(),
+        image: img || sampleImg(title),
+        desc: document.getElementById('admDesc').value.trim(),
+        active: true
+      });
+      saveDB(db);
+      render();
+    }
+
+    function adminDeleteService(id) {
+      const db = getDB();
+      db.services = db.services.filter(s => s.id !== id);
+      saveDB(db);
+      render();
+    }
+
+    function adminAddUpdate(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.updates.unshift({
+        id: 'u-' + Date.now(),
+        title: document.getElementById('admUpTitle').value.trim(),
+        category: document.getElementById('admUpCat').value,
+        date: new Date().toISOString().slice(0, 10),
+        summary: document.getElementById('admUpSum').value.trim(),
+        content: document.getElementById('admUpBody').value.trim()
+      });
+      saveDB(db);
+      render();
+    }
+
+    function adminDeleteUpdate(id) {
+      const db = getDB();
+      db.updates = db.updates.filter(u => u.id !== id);
+      saveDB(db);
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
